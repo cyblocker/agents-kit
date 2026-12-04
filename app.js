@@ -364,7 +364,39 @@ const GLOBAL_STORAGE_KEY = 'ingress_planner_all_seasons';
 const HIDE_OPTIONAL_TIERS_KEY = 'agentskit_hide_optional_tiers';
 const EXTRA_BOUNTY_DAILY_TOKENS = 40;
 
-let activeSeasonId = CURRENT_SEASON_ID;
+function getDefaultSeasonId() {
+    let seasonId = CURRENT_SEASON_ID;
+    const visited = new Set();
+    const now = new Date();
+
+    while (seasonId && SEASON_DB[seasonId] && !visited.has(seasonId)) {
+        visited.add(seasonId);
+        const season = SEASON_DB[seasonId];
+        const rule = season.autoSwitch;
+        if (!rule || !rule.targetSeasonId || !SEASON_DB[rule.targetSeasonId]) {
+            break;
+        }
+
+        let switchTime = null;
+        if (rule.afterEventId && Array.isArray(season.activities)) {
+            const evt = season.activities.find(a => a.id === rule.afterEventId);
+            const endStr = evt && (evt.utcEnd || evt.localEnd);
+            if (endStr) switchTime = new Date(endStr);
+        } else if (rule.afterUtc) {
+            switchTime = new Date(rule.afterUtc);
+        }
+
+        if (switchTime && !isNaN(switchTime.getTime()) && now >= switchTime) {
+            seasonId = rule.targetSeasonId;
+        } else {
+            break;
+        }
+    }
+
+    return seasonId;
+}
+
+let activeSeasonId = getDefaultSeasonId();
 let TIERS = [];
 let ACTIVITIES = [];
 let SEASON_END = new Date();
@@ -475,7 +507,8 @@ function updateBannerVisibility() {
     const banner = document.getElementById('sync-banner');
     if (!banner) return;
 
-    const isPlaceholderMode = (!CURRENT_SEASON_ID || !SEASON_DB[CURRENT_SEASON_ID] || new URLSearchParams(window.location.search).get('placeholder') === 'true');
+    const defaultSeasonId = getDefaultSeasonId();
+    const isPlaceholderMode = (!defaultSeasonId || !SEASON_DB[defaultSeasonId] || new URLSearchParams(window.location.search).get('placeholder') === 'true');
     const is26q2Active = (activeSeasonId === '2026_q2_orion') && !isPlaceholderMode;
 
     if (!is26q2Active) {
@@ -533,7 +566,8 @@ function init() {
         });
     }
 
-    const isPlaceholderMode = (!CURRENT_SEASON_ID || !SEASON_DB[CURRENT_SEASON_ID] || new URLSearchParams(window.location.search).get('placeholder') === 'true');
+    const defaultSeasonId = getDefaultSeasonId();
+    const isPlaceholderMode = (!defaultSeasonId || !SEASON_DB[defaultSeasonId] || new URLSearchParams(window.location.search).get('placeholder') === 'true');
 
     if (isPlaceholderMode) {
         document.getElementById('tracker-view').style.display = 'none';
@@ -548,7 +582,7 @@ function init() {
         document.getElementById('footer-formula').style.display = 'none';
         renderPlaceholder();
     } else {
-        activeSeasonId = CURRENT_SEASON_ID;
+        activeSeasonId = defaultSeasonId;
         initSeason(activeSeasonId);
     }
     applyLanguage();
@@ -1729,8 +1763,9 @@ function processImport(data) {
         if (data.allSeasons) {
             importedSeasons = data.allSeasons;
         } else if (data.planner) {
-            const sid = data.seasonId || CURRENT_SEASON_ID;
-            if (sid !== CURRENT_SEASON_ID) {
+            const defaultSeasonId = getDefaultSeasonId();
+            const sid = data.seasonId || defaultSeasonId;
+            if (sid !== defaultSeasonId) {
                 if (!confirm(t('wrongSeason')(sid))) return;
             }
             importedSeasons[sid] = data.planner;

@@ -248,6 +248,10 @@ const SEASON_DB = {
         cardEnabled: true,
         badgePath: "static/cygnus/",
         endTime: "2026-12-31T23:59:59",
+        autoSwitch: {
+            targetSeasonId: "2027_q1_argo",
+            afterEventId: "op_crystal_horizon"
+        },
         tiers: [
             { name: 'Bronze', value: 6000, color: 'rgba(205,127,50,0.5)' },
             { name: 'Silver', value: 12000, color: 'rgba(192,192,192,0.5)' },

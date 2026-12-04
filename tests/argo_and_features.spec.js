@@ -202,4 +202,30 @@ test.describe('2027 Argo Season, Global Cygnus Card, Recursion Wings & Extra Bou
     await expect(page.locator('#extra-bounty-panel')).toHaveCount(0);
     await expect(page.locator('#planned-total-range')).toHaveText('0 - 7,200');
   });
+
+  test('should automatically switch active season from Cygnus to Argo when Crystal Horizon ends', async ({ page }) => {
+    // 1. Just before Crystal Horizon ends (2026-12-21T18:00:00Z): still Cygnus
+    await mockBrowserDate(page, '2026-12-21T17:59:00Z');
+    await page.goto('http://localhost:8001/?lang=en');
+    await page.evaluate(() => localStorage.clear());
+    await page.goto('http://localhost:8001/?lang=en');
+
+    await expect(page.locator('#season-selector')).toHaveValue('2026_q4_cygnus');
+    await expect(page.locator('#page-title')).toHaveText('CYGNUS SEASON PLANNER');
+
+    // 2. Right after Crystal Horizon ends: automatically opens Argo
+    const pageAfter = await page.context().newPage();
+    await pageAfter.addInitScript(() => {
+      delete window.navigator.__proto__.serviceWorker;
+    });
+    await mockBrowserDate(pageAfter, '2026-12-21T18:00:01Z');
+    await pageAfter.goto('http://localhost:8001/?lang=en');
+
+    await expect(pageAfter.locator('#season-selector')).toHaveValue('2027_q1_argo');
+    await expect(pageAfter.locator('#page-title')).toHaveText('ARGO SEASON PLANNER');
+
+    // User can still switch back to Cygnus manually
+    await pageAfter.locator('#season-selector').selectOption('2026_q4_cygnus');
+    await expect(pageAfter.locator('#page-title')).toHaveText('CYGNUS SEASON PLANNER');
+  });
 });

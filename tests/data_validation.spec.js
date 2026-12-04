@@ -103,4 +103,23 @@ test.describe('Ingress Season Data Validation & Integrity', () => {
       }
     }
   });
+
+  test('all season autoSwitch rules should reference valid targets and valid switch timestamps', () => {
+    for (const [seasonId, season] of Object.entries(SEASON_DB)) {
+      if (!season.autoSwitch) continue;
+      const { targetSeasonId, afterEventId, afterUtc } = season.autoSwitch;
+      expect(SEASON_DB[targetSeasonId], `${seasonId} autoSwitch targetSeasonId ${targetSeasonId}`).toBeDefined();
+
+      if (afterEventId) {
+        const evt = season.activities.find(a => a.id === afterEventId);
+        expect(evt, `${seasonId} autoSwitch afterEventId ${afterEventId}`).toBeDefined();
+        const endStr = evt.utcEnd || evt.localEnd;
+        expect(endStr, `${seasonId} autoSwitch event ${afterEventId} has end date`).toBeTruthy();
+        expect(isNaN(new Date(endStr).getTime()), `${seasonId} autoSwitch event ${afterEventId} valid end date`).toBe(false);
+      } else {
+        expect(afterUtc, `${seasonId} autoSwitch has afterUtc`).toBeTruthy();
+        expect(isNaN(new Date(afterUtc).getTime()), `${seasonId} autoSwitch valid afterUtc`).toBe(false);
+      }
+    }
+  });
 });
