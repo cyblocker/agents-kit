@@ -21,7 +21,9 @@ window.I18N = {
         seeRange: '请见最终得分区间',
         daysCompleted: (d) => `约等效 ${d} 天`,
         bountyHint: (p) => `明天起至季末最高还可得: ${p} tokens`,
+        bountyHintWithExtra: (free, extra, days, total) => `明天起至季末最高还可得: ${free} + ${extra} (额外 ${days} 天付费任务) = ${total} tokens`,
         reachedPlatinum: '已达成 Platinum!',
+        reachedTier: (name) => `已达成 ${name}!`,
         toTier: (name) => `距离 ${name} 勋章`,
         maxTierForecast: (name) => `最高预计可获 ${name} 勋章`,
         noTierForecast: '预计不足以获得勋章',
@@ -53,6 +55,15 @@ window.I18N = {
         statIFS: 'IFS (First Saturday)',
         statEvents: '现场活动与行动',
         statAnomaly: 'Anomaly 现场',
+        statShardStorm: '碎片风暴',
+        optionalTierToggle: '显示转生之翼金牌 (40k)',
+        optionalTierTooltip: '转生之翼仅对已转生 (Recursed) 特工显示；未转生特工最高显示金牌。',
+        extraBountyToggle: '+ 添加额外付费每日任务 (+40/天)',
+        extraBountyLabel: '额外付费每日任务',
+        extraBountyDaysUnit: '天',
+        extraBountyReset: '清除',
+        extraBountyHide: '收起',
+        dateTba: '日期待公布',
         pctComplete: (p) => `目标完成 ${p}%`,
         bountyComplete: (p) => `完成 ${p}%`,
         congratsCardMsg: (t) => `获得 ${t} 奖牌！`,
@@ -94,7 +105,9 @@ window.I18N = {
         seeRange: 'See projected range',
         daysCompleted: (d) => `~${d} days equivalent`,
         bountyHint: (p) => `Max remaining from tomorrow to season end: ${p} tokens`,
+        bountyHintWithExtra: (free, extra, days, total) => `Max remaining: ${free} + ${extra} (${days}d extra paid) = ${total} tokens`,
         reachedPlatinum: 'Platinum Achieved!',
+        reachedTier: (name) => `${name} Achieved!`,
         toTier: (name) => `Until ${name} Badge`,
         maxTierForecast: (name) => `Projected max: ${name} Badge`,
         noTierForecast: 'Not enough for any badge',
@@ -126,6 +139,15 @@ window.I18N = {
         statIFS: 'IFS (First Saturday)',
         statEvents: 'Events & Ops',
         statAnomaly: 'Anomaly',
+        statShardStorm: 'Shard Storm',
+        optionalTierToggle: 'Show Gold with Recursion Wings (40k)',
+        optionalTierTooltip: 'Recursion Wings show only for Agents who have Recursed. Non-Recursed Agents see the Gold medal.',
+        extraBountyToggle: '+ Add extra paid bounties (+40/day)',
+        extraBountyLabel: 'Extra paid bounties',
+        extraBountyDaysUnit: 'days',
+        extraBountyReset: 'Clear',
+        extraBountyHide: 'Hide',
+        dateTba: 'Dates TBA',
         pctComplete: (p) => `${p}% of Target`,
         bountyComplete: (p) => `${p}% Complete`,
         congratsCardMsg: (t) => `${t} Badge Earned!`,
@@ -167,7 +189,9 @@ window.I18N = {
         seeRange: '予想範囲を参照',
         daysCompleted: (d) => `約${d}日相当`,
         bountyHint: (p) => `明日からシーズン終了までの最大獲得可能数: ${p} tokens`,
+        bountyHintWithExtra: (free, extra, days, total) => `シーズン終了までの最大獲得可能数: ${free} + ${extra} (有料追加 ${days}日) = ${total} tokens`,
         reachedPlatinum: 'Platinum 達成！',
+        reachedTier: (name) => `${name} 達成！`,
         toTier: (name) => `${name} メダルまであと`,
         maxTierForecast: (name) => `予想される最大メダル: ${name}`,
         noTierForecast: 'メダル獲得には不十分と予想されます',
@@ -199,6 +223,15 @@ window.I18N = {
         statIFS: 'IFS (First Saturday)',
         statEvents: 'イベント & OP',
         statAnomaly: 'アノマリー',
+        statShardStorm: 'シャードストーム',
+        optionalTierToggle: 'リカージョンウィングを表示 (40k)',
+        optionalTierTooltip: 'リカージョンウィングはリカージョン済みのエージェントにのみ表示されます。未リカージョンの場合はゴールドメダルが表示されます。',
+        extraBountyToggle: '+ 有料追加バウンティを計画に追加 (+40/日)',
+        extraBountyLabel: '追加有料バウンティ',
+        extraBountyDaysUnit: '日',
+        extraBountyReset: 'クリア',
+        extraBountyHide: '閉じる',
+        dateTba: '日程未定',
         pctComplete: (p) => `計画達成率 ${p}%`,
         bountyComplete: (p) => `達成率 ${p}%`,
         congratsCardMsg: (t) => `${t} メダル獲得！`,
@@ -240,7 +273,9 @@ window.I18N = {
         seeRange: 'Voraussichtlichen Bereich ansehen',
         daysCompleted: (d) => `~${d} Tage äquivalent`,
         bountyHint: (p) => `Max. verbleibend ab morgen bis Saisonende: ${p} Token`,
+        bountyHintWithExtra: (free, extra, days, total) => `Max. verbleibend: ${free} + ${extra} (${days} T. bezahlt) = ${total} Token`,
         reachedPlatinum: 'Platin erreicht!',
+        reachedTier: (name) => `${name} erreicht!`,
         toTier: (name) => `Bis zur ${name}-Medaille`,
         maxTierForecast: (name) => `Prognostiziertes Max.: ${name}-Medaille`,
         noTierForecast: 'Nicht genug für eine Medaille',
@@ -272,6 +307,15 @@ window.I18N = {
         statIFS: 'IFS (First Saturday)',
         statEvents: 'Events & Ops',
         statAnomaly: 'Anomalie',
+        statShardStorm: 'Shard-Sturm',
+        optionalTierToggle: 'Gold mit Rekursionsflügeln anzeigen (40k)',
+        optionalTierTooltip: 'Rekursionsflügel werden nur für rekursierte Agenten angezeigt. Nicht-rekursierte Agenten erhalten die Goldmedaille.',
+        extraBountyToggle: '+ Zusätzliche bezahlte Bounties (+40/Tag)',
+        extraBountyLabel: 'Extra bezahlte Bounties',
+        extraBountyDaysUnit: 'Tage',
+        extraBountyReset: 'Zurücksetzen',
+        extraBountyHide: 'Ausblenden',
+        dateTba: 'Termine TBA',
         pctComplete: (p) => `${p}% des Ziels`,
         bountyComplete: (p) => `${p}% abgeschlossen`,
         congratsCardMsg: (t) => `${t}-Medaille verdient!`,
@@ -317,14 +361,58 @@ function loadScript(url) {
 
 // ==================== STATE & UTILITIES ====================
 const GLOBAL_STORAGE_KEY = 'ingress_planner_all_seasons';
+const HIDE_OPTIONAL_TIERS_KEY = 'agentskit_hide_optional_tiers';
+const EXTRA_BOUNTY_DAILY_TOKENS = 40;
 
 let activeSeasonId = CURRENT_SEASON_ID;
 let TIERS = [];
 let ACTIVITIES = [];
 let SEASON_END = new Date();
+let extraBountyExpanded = false;
 
 let allSeasonsData = {};
 let userData = {};
+
+function isOptionalTiersHidden() {
+    return localStorage.getItem(HIDE_OPTIONAL_TIERS_KEY) === 'true';
+}
+
+function getEffectiveTiers(season) {
+    if (!season || !season.tiers) return [];
+    if (!isOptionalTiersHidden()) return season.tiers;
+    const filtered = season.tiers.filter(tier => !tier.optional);
+    return filtered.length > 0 ? filtered : season.tiers;
+}
+
+function getTierDisplayName(tier, season) {
+    if (!tier) return '';
+    if (tier.nameKey) {
+        const sI18n = season?.i18n?.[currentLang]?.[tier.nameKey];
+        if (sI18n) return sI18n;
+        const translated = t(tier.nameKey);
+        if (translated !== tier.nameKey) return translated;
+    }
+    return tier.name;
+}
+
+function getTierShortName(tier, season) {
+    if (!tier) return '';
+    if (tier.shortNameKey) {
+        const sI18n = season?.i18n?.[currentLang]?.[tier.shortNameKey];
+        if (sI18n) return sI18n;
+        const translated = t(tier.shortNameKey);
+        if (translated !== tier.shortNameKey) return translated;
+    }
+    return getTierDisplayName(tier, season);
+}
+
+function getTierSlug(tier) {
+    return tier.slug || tier.name.toLowerCase();
+}
+
+function getTierBadgeText(tier) {
+    return tier.badgeText || tier.name.charAt(0);
+}
 
 function formatTimeRemaining(ms) {
     const totalMinutes = Math.floor(ms / (1000 * 60));
@@ -476,13 +564,16 @@ function renderPlaceholder() {
         let badgeHtml = '';
         if (allSeasonsData[season.id]) {
             const total = allSeasonsData[season.id].globalTotal || 0;
-            const earnedTier = [...season.tiers].reverse().find(t => total >= t.value);
+            const effectiveTiers = getEffectiveTiers(season);
+            const earnedTier = [...effectiveTiers].reverse().find(t => total >= t.value);
             if (earnedTier) {
+                const slug = getTierSlug(earnedTier);
+                const tierLabel = getTierDisplayName(earnedTier, season);
                 if (season.badgePath) {
-                    const imgSrc = season.badgePath + earnedTier.name.toLowerCase() + '_small.webp';
-                    badgeHtml = `<img src="${imgSrc}" class="h-6 w-6 ml-2" alt="${earnedTier.name}">`;
+                    const imgSrc = season.badgePath + slug + '_small.webp';
+                    badgeHtml = `<img src="${imgSrc}" class="h-6 w-6 ml-2" alt="${tierLabel}">`;
                 } else {
-                    badgeHtml = `<div class="h-6 w-6 ml-2 rounded-full fallback-badge font-bold text-[10px] badge-${earnedTier.name.toLowerCase()}">${earnedTier.name.charAt(0)}</div>`;
+                    badgeHtml = `<div class="h-6 w-6 ml-2 rounded-full fallback-badge font-bold text-[10px] badge-${slug}">${getTierBadgeText(earnedTier)}</div>`;
                 }
             }
         }
@@ -551,9 +642,10 @@ function updateCardModuleVisibility(season, totalActual) {
         return;
     }
 
-    // 2. Condition: User reaches highest tier of season medal
-    if (season.tiers && season.tiers.length > 0) {
-        const topTierValue = season.tiers[season.tiers.length - 1].value;
+    // 2. Condition: User reaches highest visible tier of season medal
+    const effectiveTiers = getEffectiveTiers(season);
+    if (effectiveTiers.length > 0) {
+        const topTierValue = effectiveTiers[effectiveTiers.length - 1].value;
         if ((totalActual || 0) >= topTierValue) {
             cardModule.style.display = 'block';
             return;
@@ -578,6 +670,7 @@ function updateCardModuleVisibility(season, totalActual) {
 
 function initSeason(id) {
     activeSeasonId = id;
+    extraBountyExpanded = false;
     document.getElementById('placeholder-view').style.display = 'none';
     document.getElementById('tracker-view').style.display = 'block';
 
@@ -594,9 +687,19 @@ function initSeason(id) {
     updateBannerVisibility();
 
     const season = SEASON_DB[id];
-    TIERS = season.tiers;
+    TIERS = getEffectiveTiers(season);
     ACTIVITIES = season.activities;
     SEASON_END = new Date(season.endTime);
+
+    const optToggleWrap = document.getElementById('optional-tier-toggle-wrap');
+    const optToggleCheckbox = document.getElementById('toggle-optional-tiers');
+    const hasOptionalTier = Boolean(season.tiers && season.tiers.some(tier => tier.optional));
+    if (optToggleWrap) {
+        optToggleWrap.style.display = hasOptionalTier ? 'flex' : 'none';
+    }
+    if (optToggleCheckbox) {
+        optToggleCheckbox.checked = !isOptionalTiersHidden();
+    }
 
     // Populate selector
     const selector = document.getElementById('season-selector');
@@ -606,13 +709,15 @@ function initSeason(id) {
             const opt = document.createElement('option');
             opt.value = s.id;
 
-            let displayName = s.name;
-            const match = s.id.match(/^(\d{4})_(q\d)_(.+)$/i);
-            if (match) {
-                const year = match[1];
-                const quarter = match[2].toUpperCase();
-                const nameCapitalized = match[3].charAt(0).toUpperCase() + match[3].slice(1).toLowerCase();
-                displayName = `${nameCapitalized} (${year}${quarter})`;
+            let displayName = s.shortName || s.name;
+            if (!s.shortName) {
+                const match = s.id.match(/^(\d{4})_(q\d)_(.+)$/i);
+                if (match) {
+                    const year = match[1];
+                    const quarter = match[2].toUpperCase();
+                    const nameCapitalized = match[3].charAt(0).toUpperCase() + match[3].slice(1).toLowerCase();
+                    displayName = `${nameCapitalized} (${year}${quarter})`;
+                }
             }
             opt.textContent = displayName;
             if (s.id === id) opt.selected = true;
@@ -637,6 +742,14 @@ function initSeason(id) {
     calculate();
 }
 
+window.toggleOptionalTiers = function (show) {
+    localStorage.setItem(HIDE_OPTIONAL_TIERS_KEY, show ? 'false' : 'true');
+    const season = SEASON_DB[activeSeasonId];
+    if (!season) return;
+    renderProgressBarUI(season);
+    calculate();
+};
+
 function renderProgressBarUI(season) {
     const badgeContainer = document.getElementById('badge-container');
     const progressContainer = document.getElementById('progress-bar-container');
@@ -644,6 +757,7 @@ function renderProgressBarUI(season) {
     badgeContainer.innerHTML = '';
     Array.from(progressContainer.querySelectorAll('.badge-marker')).forEach(m => m.remove());
 
+    TIERS = getEffectiveTiers(season);
     if (!TIERS || TIERS.length === 0) return;
     const maxTierValue = TIERS[TIERS.length - 1].value;
 
@@ -659,18 +773,21 @@ function renderProgressBarUI(season) {
 
         const formatValue = tier.value >= 1000 ? (tier.value / 1000) + 'k' : tier.value;
         const color = tier.color || 'rgba(255,255,255,0.5)';
+        const slug = getTierSlug(tier);
+        const tierLabel = getTierShortName(tier, season);
+        const tierFullLabel = getTierDisplayName(tier, season);
 
         let badgeHtml = '';
         if (season.badgePath) {
-            const imgSrc = season.badgePath + tier.name.toLowerCase() + '_small.webp';
-            badgeHtml = `<img src="${imgSrc}" class="w-10 h-10 mx-auto" style="filter: drop-shadow(0 0 5px ${color})" alt="${tier.name}">`;
+            const imgSrc = season.badgePath + slug + '_small.webp';
+            badgeHtml = `<img src="${imgSrc}" class="w-10 h-10 mx-auto" style="filter: drop-shadow(0 0 5px ${color})" alt="${tierFullLabel}">`;
         } else {
-            badgeHtml = `<div class="w-10 h-10 rounded-full mx-auto fallback-badge font-bold text-xs badge-${tier.name.toLowerCase()}" style="filter: drop-shadow(0 0 5px ${color})">${tier.name.charAt(0)}</div>`;
+            badgeHtml = `<div class="w-10 h-10 rounded-full mx-auto fallback-badge font-bold text-xs badge-${slug}" style="filter: drop-shadow(0 0 5px ${color})">${getTierBadgeText(tier)}</div>`;
         }
 
         div.innerHTML = `
             ${badgeHtml}
-            <span class="text-[10px] whitespace-nowrap mt-1 block">${tier.name} (${formatValue})</span>
+            <span class="text-[10px] whitespace-nowrap mt-1 block">${tierLabel} (${formatValue})</span>
         `;
         badgeContainer.appendChild(div);
 
@@ -733,7 +850,13 @@ window.applyLanguage = function () {
     document.getElementById('ctl-bounties').textContent = t('statBounties');
     document.getElementById('ctl-ifs').textContent = t('statIFS');
     document.getElementById('ctl-events').textContent = t('statEvents');
-    document.getElementById('ctl-anomaly').textContent = t('statAnomaly');
+    const hasShardStormOnly = ACTIVITIES.some(a => a.id === 'shard_storm') && !ACTIVITIES.some(a => a.id === 'anomaly');
+    document.getElementById('ctl-anomaly').textContent = hasShardStormOnly ? t('statShardStorm') : t('statAnomaly');
+
+    const optToggleLabel = document.getElementById('optional-tier-toggle-label');
+    if (optToggleLabel) optToggleLabel.textContent = t('optionalTierToggle');
+    const optToggleTooltip = document.getElementById('optional-tier-tooltip');
+    if (optToggleTooltip) optToggleTooltip.setAttribute('data-tooltip', t('optionalTierTooltip'));
 
     const elBannerTitle = document.getElementById('mig-banner-title'); if (elBannerTitle) elBannerTitle.textContent = t('migBannerTitle');
     const elBannerDesc = document.getElementById('mig-banner-desc'); if (elBannerDesc) elBannerDesc.textContent = t('migBannerDesc');
@@ -755,11 +878,14 @@ window.applyLanguage = function () {
         document.title = 'Ingress ' + formattedWords.join(' ');
     }
 
+    if (!isPlaceholder && SEASON_DB[activeSeasonId]) {
+        renderProgressBarUI(SEASON_DB[activeSeasonId]);
+    }
     renderTable();
     calculate();
 };
 
-function getRemainingBountyPotential() {
+function getRemainingBountyDays() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const tomorrow = new Date(today);
@@ -768,7 +894,6 @@ function getRemainingBountyPotential() {
     const bountyAct = ACTIVITIES.find(act => act.isBounty);
     if (!bountyAct) return 0;
 
-    const dailyMax = bountyAct.dailyMax || 80;
     const bountyStart = bountyAct.localStart ? new Date(bountyAct.localStart) : null;
     const bountyEnd = bountyAct.localEnd ? new Date(bountyAct.localEnd) : SEASON_END;
 
@@ -779,7 +904,42 @@ function getRemainingBountyPotential() {
 
     if (calcStart > bountyEnd) return 0;
     const diffDays = Math.ceil((bountyEnd - calcStart) / (1000 * 60 * 60 * 24));
-    return Math.max(0, diffDays) * dailyMax;
+    return Math.max(0, diffDays);
+}
+
+function getRemainingBountyPotential() {
+    const bountyAct = ACTIVITIES.find(act => act.isBounty);
+    if (!bountyAct) return 0;
+    const dailyMax = bountyAct.dailyMax || 80;
+    return getRemainingBountyDays() * dailyMax;
+}
+
+function getMaxExtraBountyDays() {
+    const bountyAct = ACTIVITIES.find(act => act.isBounty);
+    if (!bountyAct) return 0;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const bountyStart = bountyAct.localStart ? new Date(bountyAct.localStart) : null;
+    const bountyEnd = bountyAct.localEnd ? new Date(bountyAct.localEnd) : SEASON_END;
+
+    if (today > bountyEnd) return 0;
+    if (bountyStart && today < bountyStart) {
+        return getRemainingBountyDays();
+    }
+    const totalSeasonDays = bountyStart
+        ? Math.ceil((bountyEnd - bountyStart) / (1000 * 60 * 60 * 24))
+        : getRemainingBountyDays() + 1;
+    return Math.min(totalSeasonDays, getRemainingBountyDays() + 1);
+}
+
+function getExtraBountyDays() {
+    const raw = parseInt(userData.extraBountyDays, 10) || 0;
+    return Math.min(Math.max(0, raw), getMaxExtraBountyDays());
+}
+
+function getExtraBountyPotential() {
+    return getExtraBountyDays() * EXTRA_BOUNTY_DAILY_TOKENS;
 }
 
 function initContact() {
@@ -851,6 +1011,8 @@ function renderTable() {
                 statusBadge = `<div class="mt-1 text-xs text-rose-500 font-semibold uppercase tracking-wider opacity-70">${t('ended')}</div>`;
             }
             displayDesc += `<div class="text-xs text-slate-500 font-mono mt-0.5">${timeStr}</div>${statusBadge}`;
+        } else if (act.dateTba) {
+            displayDesc += `<div class="text-xs text-slate-500 font-mono mt-0.5">${t('dateTba')}</div>`;
         }
 
         if (act.isBounty) {
@@ -861,7 +1023,36 @@ function renderTable() {
                     <div class="text-[10px] text-slate-500 mt-1">${t('daysCompleted')(Math.floor(calculatedBounty / dailyMax))}</div>
                 </div>
             `;
-            hint = `<div class="bounty-hint">${t('bountyHint')(potential)}</div>`;
+            const maxExtraDays = getMaxExtraBountyDays();
+            const extraDays = getExtraBountyDays();
+            const extraPotential = getExtraBountyPotential();
+            if (extraDays > 0) {
+                hint = `<div class="bounty-hint">${t('bountyHintWithExtra')(potential, extraPotential, extraDays, potential + extraPotential)}</div>`;
+            } else {
+                hint = `<div class="bounty-hint">${t('bountyHint')(potential)}</div>`;
+            }
+            if (maxExtraDays > 0 || extraDays > 0) {
+                if (extraBountyExpanded || extraDays > 0) {
+                    hint += `
+                        <div id="extra-bounty-panel" class="mt-2 p-2 rounded-lg bg-slate-800/60 border border-slate-700/70 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                            <label for="input-extra-bounty-days" class="text-slate-400">${t('extraBountyLabel')}:</label>
+                            <input type="number" id="input-extra-bounty-days" min="0" max="${maxExtraDays}" value="${extraDays}"
+                                   aria-label="${t('extraBountyLabel')}"
+                                   oninput="updateExtraBountyDays(this.value, false, '${activeSeasonId}')"
+                                   onchange="updateExtraBountyDays(this.value, true, '${activeSeasonId}')">
+                            <span class="text-slate-400">/ ${maxExtraDays} ${t('extraBountyDaysUnit')}</span>
+                            <span id="extra-bounty-bonus-preview" class="text-amber-400 font-mono">+${extraPotential} tokens</span>
+                            <button type="button" id="btn-reset-extra-bounties" onclick="resetExtraBountyDays()" class="text-[11px] text-slate-400 hover:text-rose-400 ml-auto cursor-pointer">${extraDays > 0 ? t('extraBountyReset') : t('extraBountyHide')}</button>
+                        </div>
+                    `;
+                } else {
+                    hint += `
+                        <div class="mt-1.5">
+                            <button type="button" id="btn-toggle-extra-bounties" onclick="toggleExtraBountyPanel()" class="text-[11px] text-slate-500 hover:text-blue-400 transition-colors cursor-pointer">${t('extraBountyToggle')}</button>
+                        </div>
+                    `;
+                }
+            }
         } else if (act.type === 'binary') {
             const plannedChecked = stored.planned === act.max ? 'checked' : '';
             const actualChecked = stored.actual === act.max ? 'checked' : '';
@@ -1018,6 +1209,58 @@ window.incrementValue = function (id, type, increment, max) {
     window.updateValue(id, type, val);
 };
 
+window.toggleExtraBountyPanel = function () {
+    extraBountyExpanded = true;
+    renderTable();
+    const input = document.getElementById('input-extra-bounty-days');
+    if (input) input.focus();
+};
+
+window.updateExtraBountyDays = function (val, shouldRerender, targetSeasonId) {
+    if (targetSeasonId && targetSeasonId !== activeSeasonId) return;
+    const maxExtraDays = getMaxExtraBountyDays();
+    const parsed = parseInt(val, 10);
+    const clamped = isNaN(parsed) ? 0 : Math.min(maxExtraDays, Math.max(0, parsed));
+    userData.extraBountyDays = clamped;
+    allSeasonsData[activeSeasonId] = userData;
+    localStorage.setItem(GLOBAL_STORAGE_KEY, JSON.stringify(allSeasonsData));
+
+    if (shouldRerender) {
+        if (clamped === 0) extraBountyExpanded = false;
+        renderTable();
+        calculate();
+        return;
+    }
+
+    const input = document.getElementById('input-extra-bounty-days');
+    if (input && !isNaN(parsed) && parsed !== clamped) {
+        input.value = clamped;
+    }
+    const bonus = clamped * EXTRA_BOUNTY_DAILY_TOKENS;
+    const previewEl = document.getElementById('extra-bounty-bonus-preview');
+    if (previewEl) {
+        previewEl.textContent = `+${bonus} tokens`;
+    }
+    const resetBtn = document.getElementById('btn-reset-extra-bounties');
+    if (resetBtn) {
+        resetBtn.textContent = clamped > 0 ? t('extraBountyReset') : t('extraBountyHide');
+    }
+    const freePotential = getRemainingBountyPotential();
+    const hintEl = document.querySelector('.bounty-hint');
+    if (hintEl) {
+        hintEl.textContent = clamped > 0
+            ? t('bountyHintWithExtra')(freePotential, bonus, clamped, freePotential + bonus)
+            : t('bountyHint')(freePotential);
+    }
+    calculate();
+};
+
+window.resetExtraBountyDays = function () {
+    userData.extraBountyDays = 0;
+    extraBountyExpanded = false;
+    saveAndRefresh();
+};
+
 function saveAndRefresh() {
     allSeasonsData[activeSeasonId] = userData;
     localStorage.setItem(GLOBAL_STORAGE_KEY, JSON.stringify(allSeasonsData));
@@ -1031,6 +1274,9 @@ function calculate() {
     if (currentSeason) {
         updateCardModuleVisibility(currentSeason, totalActual);
     }
+    const effectiveTiers = getEffectiveTiers(currentSeason);
+    TIERS = effectiveTiers;
+
     let otherPlannedSum = 0;
 
     ACTIVITIES.forEach(act => {
@@ -1049,7 +1295,7 @@ function calculate() {
         }
     });
 
-    const potential = getRemainingBountyPotential();
+    const potential = getRemainingBountyPotential() + getExtraBountyPotential();
 
     let otherActualSum = 0;
     ACTIVITIES.forEach(act => { if (!act.isBounty) otherActualSum += (userData.activities[act.id]?.actual || 0); });
@@ -1061,39 +1307,41 @@ function calculate() {
     const rangeEl = document.getElementById('planned-total-range');
     if (rangeEl) rangeEl.innerText = `${plannedMin.toLocaleString()} - ${plannedMax.toLocaleString()}`;
 
-    let nextTier = TIERS.find(t => t.value > totalActual);
+    let nextTier = effectiveTiers.find(t => t.value > totalActual);
     const nextDiffEl = document.getElementById('next-tier-diff');
     if (nextDiffEl) {
         if (!nextTier) {
             nextDiffEl.innerText = 'MAX';
-            document.getElementById('next-tier-name').innerText = t('reachedPlatinum');
+            const topTier = effectiveTiers[effectiveTiers.length - 1];
+            const topTierName = topTier ? getTierDisplayName(topTier, currentSeason) : '';
+            document.getElementById('next-tier-name').innerText = topTierName ? t('reachedTier')(topTierName) : t('reachedPlatinum');
             nextDiffEl.className = 'text-3xl font-bold accent-green';
         } else {
             const diff = nextTier.value - totalActual;
             nextDiffEl.innerText = diff.toLocaleString();
-            document.getElementById('next-tier-name').innerText = t('toTier')(nextTier.name);
+            document.getElementById('next-tier-name').innerText = t('toTier')(getTierDisplayName(nextTier, currentSeason));
             nextDiffEl.className = 'text-3xl font-bold accent-purple';
         }
     }
 
     const plannedStatusEl = document.getElementById('planned-status');
     if (plannedStatusEl) {
-        let plannedTierMax = [...TIERS].reverse().find(tier => tier.value <= plannedMax);
-        plannedStatusEl.innerText = plannedTierMax ? t('maxTierForecast')(plannedTierMax.name) : t('noTierForecast');
+        let plannedTierMax = [...effectiveTiers].reverse().find(tier => tier.value <= plannedMax);
+        plannedStatusEl.innerText = plannedTierMax ? t('maxTierForecast')(getTierDisplayName(plannedTierMax, currentSeason)) : t('noTierForecast');
     }
 
     const mainProgressEl = document.getElementById('main-progress-bar');
     if (mainProgressEl) {
-        const maxTierValue = TIERS.length > 0 ? TIERS[TIERS.length - 1].value : 25000;
+        const maxTierValue = effectiveTiers.length > 0 ? effectiveTiers[effectiveTiers.length - 1].value : 25000;
         const progressPercent = Math.min((totalActual / maxTierValue) * 100, 100);
         mainProgressEl.style.width = progressPercent + '%';
     }
 
     const cardMotivationEl = document.getElementById('card-motivation');
     if (cardMotivationEl) {
-        let earnedTier = [...TIERS].reverse().find(t => totalActual >= t.value);
+        let earnedTier = [...effectiveTiers].reverse().find(t => totalActual >= t.value);
         if (earnedTier) {
-            cardMotivationEl.innerHTML = t('motivationBadge')(earnedTier.name) + ' 🎉';
+            cardMotivationEl.innerHTML = t('motivationBadge')(getTierDisplayName(earnedTier, currentSeason)) + ' 🎉';
         } else {
             cardMotivationEl.innerHTML = t('motivationNormal');
         }
@@ -1109,11 +1357,12 @@ function getSharePayload() {
         const sData = allSeasonsData[sid];
         if (!sData) return;
         const hasTotal = sData.globalTotal > 0;
+        const hasExtraBounty = (sData.extraBountyDays || 0) > 0;
         const hasActivities = Object.keys(sData.activities || {}).some(actId => {
             const act = sData.activities[actId];
             return act && ((act.planned || 0) > 0 || (act.actual || 0) > 0);
         });
-        if (hasTotal || hasActivities) {
+        if (hasTotal || hasActivities || hasExtraBounty) {
             const cleanedAct = {};
             if (sData.activities) {
                 Object.keys(sData.activities).forEach(actId => {
@@ -1133,10 +1382,13 @@ function getSharePayload() {
                 globalTotal: sData.globalTotal || 0,
                 activities: cleanedAct
             };
+            if (hasExtraBounty) {
+                cleanedSeasons[sid].extraBountyDays = sData.extraBountyDays;
+            }
         }
     });
 
-    return {
+    const payload = {
         v: 4,
         currentSeasonId: activeSeasonId,
         lang: currentLang,
@@ -1144,6 +1396,10 @@ function getSharePayload() {
         cardTheme: localStorage.getItem('agentskit_card_theme') || 'theme-default',
         allSeasons: cleanedSeasons
     };
+    if (isOptionalTiersHidden()) {
+        payload.hideOptionalTiers = true;
+    }
+    return payload;
 }
 
 window.showShareModal = async function () {
@@ -1362,7 +1618,9 @@ window.generateCard = async function () {
     const total = userData.globalTotal || 0;
     document.getElementById('ct-score').textContent = total.toLocaleString();
 
-    let earnedTier = [...TIERS].reverse().find(t => total >= t.value);
+    const currentSeason = SEASON_DB[activeSeasonId];
+    const effectiveTiers = getEffectiveTiers(currentSeason);
+    let earnedTier = [...effectiveTiers].reverse().find(t => total >= t.value);
     const badgeImg = document.getElementById('ct-badge');
     const badgeFallback = document.getElementById('ct-badge-fallback');
     const congratsMsg = document.getElementById('ct-congrats');
@@ -1370,9 +1628,11 @@ window.generateCard = async function () {
     let imgLoadPromise = Promise.resolve();
 
     if (earnedTier) {
-        const prefix = SEASON_DB[activeSeasonId].badgePath || '';
+        const prefix = currentSeason.badgePath || '';
+        const slug = getTierSlug(earnedTier);
+        const tierLabel = getTierDisplayName(earnedTier, currentSeason);
         if (prefix) {
-            badgeImg.src = `${prefix}${earnedTier.name.toLowerCase()}.webp`;
+            badgeImg.src = `${prefix}${slug}.webp`;
             badgeImg.style.display = 'block';
             if (badgeFallback) badgeFallback.style.display = 'none';
             imgLoadPromise = new Promise((resolve) => {
@@ -1382,12 +1642,12 @@ window.generateCard = async function () {
         } else {
             badgeImg.style.display = 'none';
             if (badgeFallback) {
-                badgeFallback.className = `card-badge-fallback fallback-badge badge-${earnedTier.name.toLowerCase()}`;
-                badgeFallback.textContent = earnedTier.name.charAt(0);
+                badgeFallback.className = `card-badge-fallback fallback-badge badge-${slug}`;
+                badgeFallback.textContent = getTierBadgeText(earnedTier);
                 badgeFallback.style.display = 'inline-flex';
             }
         }
-        congratsMsg.textContent = t('congratsCardMsg')(earnedTier.name);
+        congratsMsg.textContent = t('congratsCardMsg')(tierLabel);
         congratsMsg.style.display = 'block';
     } else {
         badgeImg.style.display = 'none';
@@ -1395,11 +1655,12 @@ window.generateCard = async function () {
         congratsMsg.style.display = 'none';
     }
 
+    const hasShardStormOnly = ACTIVITIES.some(a => a.id === 'shard_storm') && !ACTIVITIES.some(a => a.id === 'anomaly');
     let stats = {
         ifs: { a: 0, p: 0 },
         bounties: { a: 0, p: 0 },
         events: { a: 0, p: 0 },
-        anomaly: { a: userData.activities['anomaly']?.actual || 0, p: userData.activities['anomaly']?.planned || 0 }
+        anomaly: { a: 0, p: 0 }
     };
 
     ACTIVITIES.forEach(act => {
@@ -1410,8 +1671,11 @@ window.generateCard = async function () {
             stats.ifs.a += actual;
             stats.ifs.p += planned;
         } else if (act.isBounty) {
-            stats.bounties.p = act.max;
-        } else if (act.id !== 'anomaly') {
+            stats.bounties.p = act.max + getExtraBountyPotential();
+        } else if (act.id === 'anomaly' || (hasShardStormOnly && act.id === 'shard_storm')) {
+            stats.anomaly.a += actual;
+            stats.anomaly.p += planned;
+        } else {
             stats.events.a += actual;
             stats.events.p += planned;
         }
@@ -1491,6 +1755,10 @@ function processImport(data) {
             localStorage.setItem('agentskit_card_theme', data.cardTheme);
             const themeSelect = document.getElementById('card-theme-select');
             if (themeSelect) themeSelect.value = data.cardTheme;
+        }
+
+        if (data.hideOptionalTiers !== undefined) {
+            localStorage.setItem(HIDE_OPTIONAL_TIERS_KEY, data.hideOptionalTiers ? 'true' : 'false');
         }
 
         localStorage.setItem(GLOBAL_STORAGE_KEY, JSON.stringify(allSeasonsData));
