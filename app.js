@@ -442,8 +442,41 @@ function getTierSlug(tier) {
     return tier.slug || tier.name.toLowerCase();
 }
 
+function shouldOverlayRecursionWings(tier) {
+    return Boolean(tier && (tier.recursionWings || getTierSlug(tier) === 'gold_wings') && !tier.hasOwnBadgeImage);
+}
+
+function getTierVisualSlug(tier) {
+    return shouldOverlayRecursionWings(tier) ? (tier.baseSlug || 'gold') : getTierSlug(tier);
+}
+
 function getTierBadgeText(tier) {
     return tier.badgeText || tier.name.charAt(0);
+}
+
+function renderTierBadgeMarkup(tier, season, size = 'md') {
+    const visualSlug = getTierVisualSlug(tier);
+    const tierFullLabel = getTierDisplayName(tier, season);
+    const showWings = shouldOverlayRecursionWings(tier);
+    const color = tier.color || 'rgba(255,255,255,0.5)';
+    const isSm = size === 'sm';
+    const dimClass = isSm ? 'h-6 w-6 ml-2' : 'w-10 h-10';
+    const fontClass = isSm ? 'text-[10px]' : 'text-xs';
+
+    let coreHtml = '';
+    if (season.badgePath) {
+        const imgSrc = `${season.badgePath}${visualSlug}_small.webp`;
+        coreHtml = `<img src="${imgSrc}" class="${dimClass} mx-auto" style="filter: drop-shadow(0 0 5px ${color})" alt="${tierFullLabel}">`;
+    } else {
+        coreHtml = `<div class="${dimClass} rounded-full mx-auto fallback-badge font-bold ${fontClass} badge-${visualSlug}" style="filter: drop-shadow(0 0 5px ${color})">${getTierBadgeText(tier)}</div>`;
+    }
+
+    if (!showWings) {
+        return coreHtml;
+    }
+
+    const wingsClass = isSm ? 'recursion-wings-badge recursion-wings-badge-sm' : 'recursion-wings-badge';
+    return `<div class="${isSm ? 'relative inline-block ml-2' : 'badge-visual-wrap'}">${coreHtml.replace(' ml-2', '')}<img src="static/common/recursion_wings.png" class="${wingsClass}" alt="" aria-hidden="true"></div>`;
 }
 
 function formatTimeRemaining(ms) {
@@ -601,14 +634,7 @@ function renderPlaceholder() {
             const effectiveTiers = getEffectiveTiers(season);
             const earnedTier = [...effectiveTiers].reverse().find(t => total >= t.value);
             if (earnedTier) {
-                const slug = getTierSlug(earnedTier);
-                const tierLabel = getTierDisplayName(earnedTier, season);
-                if (season.badgePath) {
-                    const imgSrc = season.badgePath + slug + '_small.webp';
-                    badgeHtml = `<img src="${imgSrc}" class="h-6 w-6 ml-2" alt="${tierLabel}">`;
-                } else {
-                    badgeHtml = `<div class="h-6 w-6 ml-2 rounded-full fallback-badge font-bold text-[10px] badge-${slug}">${getTierBadgeText(earnedTier)}</div>`;
-                }
+                badgeHtml = renderTierBadgeMarkup(earnedTier, season, 'sm');
             }
         }
 
@@ -806,22 +832,12 @@ function renderProgressBarUI(season) {
         div.style.top = '0';
 
         const formatValue = tier.value >= 1000 ? (tier.value / 1000) + 'k' : tier.value;
-        const color = tier.color || 'rgba(255,255,255,0.5)';
-        const slug = getTierSlug(tier);
         const tierLabel = getTierShortName(tier, season);
-        const tierFullLabel = getTierDisplayName(tier, season);
-
-        let badgeHtml = '';
-        if (season.badgePath) {
-            const imgSrc = season.badgePath + slug + '_small.webp';
-            badgeHtml = `<img src="${imgSrc}" class="w-10 h-10 mx-auto" style="filter: drop-shadow(0 0 5px ${color})" alt="${tierFullLabel}">`;
-        } else {
-            badgeHtml = `<div class="w-10 h-10 rounded-full mx-auto fallback-badge font-bold text-xs badge-${slug}" style="filter: drop-shadow(0 0 5px ${color})">${getTierBadgeText(tier)}</div>`;
-        }
+        const badgeHtml = renderTierBadgeMarkup(tier, season, 'md');
 
         div.innerHTML = `
             ${badgeHtml}
-            <span class="text-[10px] whitespace-nowrap mt-1 block">${tierLabel} (${formatValue})</span>
+            <span class="text-[10px] whitespace-nowrap mt-2 block">${tierLabel} (${formatValue})</span>
         `;
         badgeContainer.appendChild(div);
 
@@ -1655,37 +1671,64 @@ window.generateCard = async function () {
     const currentSeason = SEASON_DB[activeSeasonId];
     const effectiveTiers = getEffectiveTiers(currentSeason);
     let earnedTier = [...effectiveTiers].reverse().find(t => total >= t.value);
+    const badgeWrap = document.getElementById('ct-badge-wrap');
     const badgeImg = document.getElementById('ct-badge');
     const badgeFallback = document.getElementById('ct-badge-fallback');
+    const badgeWings = document.getElementById('ct-badge-wings');
     const congratsMsg = document.getElementById('ct-congrats');
+
+    const waitImg = (el) => new Promise((resolve) => {
+        if (!el || !el.getAttribute('src') || el.complete) {
+            resolve();
+            return;
+        }
+        el.onload = resolve;
+        el.onerror = resolve;
+    });
 
     let imgLoadPromise = Promise.resolve();
 
     if (earnedTier) {
         const prefix = currentSeason.badgePath || '';
-        const slug = getTierSlug(earnedTier);
+        const visualSlug = getTierVisualSlug(earnedTier);
+        const showWings = shouldOverlayRecursionWings(earnedTier);
         const tierLabel = getTierDisplayName(earnedTier, currentSeason);
+        const waits = [];
+
+        if (badgeWrap) badgeWrap.style.display = 'inline-flex';
         if (prefix) {
-            badgeImg.src = `${prefix}${slug}.webp`;
+            badgeImg.src = `${prefix}${visualSlug}.webp`;
             badgeImg.style.display = 'block';
-            if (badgeFallback) badgeFallback.style.display = 'none';
-            imgLoadPromise = new Promise((resolve) => {
-                badgeImg.onload = resolve;
-                badgeImg.onerror = resolve;
-            });
+            if (badgeFallback) {
+                badgeFallback.className = 'card-badge-fallback';
+                badgeFallback.style.display = 'none';
+            }
+            waits.push(waitImg(badgeImg));
         } else {
             badgeImg.style.display = 'none';
             if (badgeFallback) {
-                badgeFallback.className = `card-badge-fallback fallback-badge badge-${slug}`;
+                badgeFallback.className = `card-badge-fallback fallback-badge badge-${visualSlug}`;
                 badgeFallback.textContent = getTierBadgeText(earnedTier);
                 badgeFallback.style.display = 'inline-flex';
             }
         }
+        if (badgeWings) {
+            if (showWings) {
+                badgeWings.src = 'static/common/recursion_wings_lg.png';
+                badgeWings.style.display = 'block';
+                waits.push(waitImg(badgeWings));
+            } else {
+                badgeWings.style.display = 'none';
+            }
+        }
+        imgLoadPromise = waits.length > 0 ? Promise.all(waits) : Promise.resolve();
         congratsMsg.textContent = t('congratsCardMsg')(tierLabel);
         congratsMsg.style.display = 'block';
     } else {
+        if (badgeWrap) badgeWrap.style.display = 'none';
         badgeImg.style.display = 'none';
         if (badgeFallback) badgeFallback.style.display = 'none';
+        if (badgeWings) badgeWings.style.display = 'none';
         congratsMsg.style.display = 'none';
     }
 

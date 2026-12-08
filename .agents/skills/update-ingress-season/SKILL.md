@@ -58,7 +58,11 @@ Read the official announcement (e.g., from `https://ingress.com/news/...` or use
      - **3 Tiers** (e.g., Apollo, Cygnus): Bronze, Silver, Gold.
      - **4 Tiers** (e.g., Orion): Bronze, Silver, Gold, Platinum.
      - **5 Tiers** (Classic Ingress hierarchy): Bronze, Silver, Gold, Platinum, Onyx.
-     - **Optional Bonus Tiers** (e.g., Argo's `Gold with Recursion Wings`): include `nameKey`, `shortNameKey`, `slug` (e.g. `'gold_wings'`), `badgeText` (e.g. `'G✦'`), and `optional: true`.
+     - **Optional Bonus Tiers** (e.g., Argo's `Gold with Recursion Wings`): include `nameKey`, `shortNameKey`, `slug` (e.g. `'gold_wings'`), `baseSlug: 'gold'`, `recursionWings: true`, `hasOwnBadgeImage: false`, `badgeText: 'G'`, and `optional: true`.
+     - **Recursion Wings Badge Rule**:
+       - Recursion Wings are rendered underneath the Gold badge using the shared assets `static/common/recursion_wings.png` (progress bar) and `static/common/recursion_wings_lg.png` (share card).
+       - **When official news does NOT publish a standalone Recursion badge image (default)**: set `baseSlug: 'gold'`, `recursionWings: true`, `hasOwnBadgeImage: false`, `badgeText: 'G'`. Do NOT create a separate `gold_wings.png` — the UI automatically combines the season's Gold badge (`gold.webp` / `gold_small.webp`, or Gold CSS fallback when `badgePath === ""`) with the Recursion Wings emblem underneath.
+       - **When official news DOES publish a standalone Recursion badge image (with wings already baked in)**: save it as `static/<season_name>/gold_wings.png`, run `python3 scripts/convert_badges.py static/<season_name>`, and set `hasOwnBadgeImage: true` on the tier so the UI displays `gold_wings.webp` directly without double-overlaying wings.
    - Inspect the announcement to determine the exact number of tiers and token requirements.
    - For each standard tier, create an object: `{ name: '<TierName>', value: <threshold>, color: '<rgba_color>' }`.
    - Standard tier colors:
@@ -177,7 +181,7 @@ If `CURRENT_SEASON_ID` was changed:
 ### 6. Validation Checklist
 
 - [ ] Number of tiers and tier names match the official announcement exactly (support 1, 3, 4, 5+ tiers and optional bonus tiers).
-- [ ] If `badgePath` is set, every tier has `<tier_name_lowercase>.png`, `<tier_name_lowercase>.webp`, and `<tier_name_lowercase>_small.webp` in `static/<season_name>/`.
+- [ ] If `badgePath` is set, every standard tier has `<tier_name_lowercase>.png`, `<tier_name_lowercase>.webp`, and `<tier_name_lowercase>_small.webp` in `static/<season_name>/`; for a Recursion Wings tier, verify `hasOwnBadgeImage: false` (overlaying `static/common/recursion_wings*.png` under `baseSlug: 'gold'`) unless a standalone `gold_wings.png` was officially released (`hasOwnBadgeImage: true`).
 - [ ] If `badgePath` is empty (`""`), verify fallback CSS `.badge-<tier>` exists in `style.css`.
 - [ ] Season `endTime` strictly covers all activity dates (`lastEventStartDate < endTime`).
 - [ ] Bounty calculation: $\text{days} \times \text{dailyMax} == \text{max}$.

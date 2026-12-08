@@ -228,4 +228,95 @@ test.describe('2027 Argo Season, Global Cygnus Card, Recursion Wings & Extra Bou
     await pageAfter.locator('#season-selector').selectOption('2026_q4_cygnus');
     await expect(pageAfter.locator('#page-title')).toHaveText('CYGNUS SEASON PLANNER');
   });
+
+  test('should render Recursion Wings underneath Gold badge in progress bar and card template (and support badgePath seasons)', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.html2canvas = async (el) => {
+        const c = document.createElement('canvas');
+        c.width = 600;
+        c.height = 1000;
+        return c;
+      };
+    });
+
+    await mockBrowserDate(page, '2026-12-04T12:00:00Z');
+    await page.goto('http://localhost:8001/?lang=en');
+    await page.evaluate(() => localStorage.clear());
+    await page.goto('http://localhost:8001/?lang=en');
+
+    await page.locator('#season-selector').selectOption('2027_q1_argo');
+
+    // Progress bar: 4 badge items, only the 4th (Gold+Wings) has .badge-gold + .recursion-wings-badge
+    const items = page.locator('#badge-container .badge-item');
+    await expect(items).toHaveCount(4);
+    for (let i = 0; i < 3; i++) {
+      await expect(items.nth(i).locator('.recursion-wings-badge')).toHaveCount(0);
+    }
+
+    const wingsItem = items.nth(3);
+    await expect(wingsItem.locator('.badge-gold')).toHaveCount(1);
+    const wingsImg = wingsItem.locator('img.recursion-wings-badge');
+    await expect(wingsImg).toBeVisible();
+    await expect(wingsImg).toHaveAttribute('src', 'static/common/recursion_wings.png');
+    const progLoaded = await wingsImg.evaluate((el) => el.complete && el.naturalWidth > 0);
+    expect(progLoaded).toBe(true);
+
+    // Card template at 40,000 points: #ct-badge-wrap shows Gold fallback + #ct-badge-wings
+    const globalTotalInput = page.locator('#global-total-actual');
+    await globalTotalInput.fill('40000');
+    await globalTotalInput.evaluate(el => el.dispatchEvent(new Event('input')));
+    await expect(page.locator('#btn-generate-card')).toBeVisible();
+    await page.locator('#btn-generate-card').click();
+
+    await expect(page.locator('#ct-badge-wrap')).toHaveCSS('display', /^(inline-)?flex$/);
+    await expect(page.locator('#ct-badge-fallback')).toHaveClass(/badge-gold/);
+    await expect(page.locator('#ct-badge-wings')).toHaveCSS('display', 'block');
+    await expect(page.locator('#ct-badge-wings')).toHaveAttribute('src', 'static/common/recursion_wings_lg.png');
+    const cardWingsLoaded = await page.locator('#ct-badge-wings').evaluate((el) => el.complete && el.naturalWidth > 0);
+    expect(cardWingsLoaded).toBe(true);
+
+    // Verify season with badgePath: gold_small.webp + wings overlay when hasOwnBadgeImage is false,
+    // and gold_wings_small.webp without overlay when hasOwnBadgeImage is true.
+    const testResult = await page.evaluate(() => {
+      const seasonOverlay = {
+        id: 'mock_overlay',
+        name: 'Mock Overlay',
+        badgePath: 'static/cygnus/',
+        endTime: '2027-04-30T23:59:59',
+        tiers: [
+          { name: 'Gold', value: 20000, color: 'rgba(255,215,0,0.5)' },
+          { name: 'Gold with Recursion Wings', slug: 'gold_wings', baseSlug: 'gold', recursionWings: true, hasOwnBadgeImage: false, value: 40000, color: 'rgba(255,215,0,0.85)', optional: true }
+        ],
+        activities: [{ id: 'bounties', nameKey: 'act_bounties', max: 1000, isBounty: true }],
+        i18n: { en: { pageTitle: 'M', pageSubtitle: 'M', footerSource: 'M', act_bounties: 'B' } }
+      };
+      const seasonDedicated = {
+        ...seasonOverlay,
+        id: 'mock_dedicated',
+        tiers: [
+          { name: 'Gold', value: 20000, color: 'rgba(255,215,0,0.5)' },
+          { name: 'Gold with Recursion Wings', slug: 'gold_wings', baseSlug: 'gold', recursionWings: true, hasOwnBadgeImage: true, value: 40000, color: 'rgba(255,215,0,0.85)', optional: true }
+        ]
+      };
+      SEASON_DB.mock_overlay = seasonOverlay;
+      SEASON_DB.mock_dedicated = seasonDedicated;
+
+      window.switchSeason('mock_overlay');
+      const overlayItem = document.querySelectorAll('#badge-container .badge-item')[1];
+      const overlayCoreSrc = overlayItem.querySelector('img:not(.recursion-wings-badge)')?.getAttribute('src');
+      const overlayWingsSrc = overlayItem.querySelector('img.recursion-wings-badge')?.getAttribute('src');
+
+      window.switchSeason('mock_dedicated');
+      const dedicatedItem = document.querySelectorAll('#badge-container .badge-item')[1];
+      const dedicatedCoreSrc = dedicatedItem.querySelector('img:not(.recursion-wings-badge)')?.getAttribute('src');
+      const dedicatedWingsCount = dedicatedItem.querySelectorAll('img.recursion-wings-badge').length;
+
+      return { overlayCoreSrc, overlayWingsSrc, dedicatedCoreSrc, dedicatedWingsCount };
+    });
+
+    expect(testResult.overlayCoreSrc).toBe('static/cygnus/gold_small.webp');
+    expect(testResult.overlayWingsSrc).toBe('static/common/recursion_wings.png');
+    expect(testResult.dedicatedCoreSrc).toBe('static/cygnus/gold_wings_small.webp');
+    expect(testResult.dedicatedWingsCount).toBe(0);
+  });
 });

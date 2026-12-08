@@ -392,7 +392,10 @@ const SEASON_DB = {
                 nameKey: 'tier_gold_wings',
                 shortNameKey: 'tier_gold_wings_short',
                 slug: 'gold_wings',
-                badgeText: 'G✦',
+                baseSlug: 'gold',
+                recursionWings: true,
+                hasOwnBadgeImage: false,
+                badgeText: 'G',
                 value: 40000,
                 color: 'rgba(255,215,0,0.85)',
                 optional: true

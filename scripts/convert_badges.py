@@ -9,6 +9,9 @@ def convert_season_badges(target_dir):
         return
         
     for root, dirs, files in os.walk(target_dir):
+        if os.path.basename(root) == "common" or "common" in root.split(os.sep):
+            continue
+        dirs[:] = [d for d in dirs if d != "common"]
         for file in files:
             # Look for badge PNG files, ignore helper/temp files
             if file.endswith('.png') and not file.endswith('_small.png') and not file.startswith('.'):
