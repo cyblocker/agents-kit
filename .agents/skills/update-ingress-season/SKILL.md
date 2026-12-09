@@ -24,8 +24,9 @@ This runbook guides you through checking official Ingress news and adding or upd
 
 When running as a scheduled automation or checking `https://ingress.com/news` proactively:
 
-1. **Fetch Official News**:
+1. **Fetch Official News & Season Overview Posts**:
    - Read `https://ingress.com/news` and inspect any recent Anomaly Season, Dispatch Campaign, Global Operation, First Saturday (IFS), or Shard Storm announcement posts.
+   - **Always check existing Season Overview posts for silent in-place edits**: Ingress sometimes edits existing Season Overview posts directly without publishing a new article on `https://ingress.com/news`. Always open and inspect the full content (both text and embedded medal images) of the active and upcoming Season Overview posts (e.g., `https://ingress.com/news/2026-cygnus`, `https://ingress.com/news/2027-argo`, and any newer season overview URL) for silent in-place edits—such as revealed redacted `▓▓▓▓▓` Dispatch/Global Op names, newly added badge images, or changed dates/locations/caps—even if no new article appears on `https://ingress.com/news`.
 2. **Compare Against `data.js`**:
    - Inspect `CURRENT_SEASON_ID` and the latest season entries in `SEASON_DB` (including upcoming seasons such as `2027_q1_argo`).
    - Check if any of these **5 concrete update triggers** occurred:
@@ -35,7 +36,7 @@ When running as a scheduled automation or checking `https://ingress.com/news` pr
      4. **Mid-season changes**: newly added operations, updated UTC windows, changed token caps, or revised tier thresholds.
      5. **Lifecycle updates**: `autoSwitch` rule or `cardEnabled` flag needs updating.
 3. **No-Op Exit Rule**:
-   - If none of the 5 triggers apply, **make zero file edits**, do not create a branch or PR, and exit with a concise summary listing the latest news checked and confirming `data.js` is already up to date.
+   - If none of the 5 triggers apply after inspecting both `https://ingress.com/news` and the active/upcoming Season Overview posts, **make zero file edits**, do not create a branch or PR, and exit with a concise summary listing both the latest news checked and the Season Overview URLs checked, confirming `data.js` is already up to date.
 4. **Duplicate-PR Check**:
    - Before making edits or opening a PR, inspect open GitHub PRs on `cyblocker/agents-kit`. If an open PR already covers the same announcement or update, report that and avoid opening a duplicate PR.
 
